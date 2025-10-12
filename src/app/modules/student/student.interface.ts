@@ -1,4 +1,6 @@
-export type BloodGroup =
+import { Model } from 'mongoose';
+
+export type TBloodGroup =
   | 'A+'
   | 'A-'
   | 'B+'
@@ -7,7 +9,8 @@ export type BloodGroup =
   | 'AB-'
   | 'O+'
   | 'O-';
-export type Gurdian = {
+
+export type TGuardian = {
   fatherName: string;
   fatherOccupation: string;
   fatherContactNo: string;
@@ -15,32 +18,51 @@ export type Gurdian = {
   motherOccupation: string;
   motherContactNo: string;
 };
-export type UserName = {
+
+export type TUserName = {
   firstName: string;
   middleName?: string;
   lastName: string;
 };
 
-export type LocalGurdian = {
+export type TLocalGuardian = {
   name: string;
   occupation: string;
   contactNo: string;
-  addres: string;
+  address: string;
 };
 
-export type Student = {
+export type TStudent = {
   id: string;
-  name: UserName;
-  gender: 'Male' | 'Female';
+  password: string;
+  name: TUserName;
+  gender: 'Male' | 'Female' | 'Other';
   dateOfBirth: string;
   email: string;
   contactNo: string;
   emergencyContactNo: string;
-  bloodGroup?: BloodGroup;
+  bloodGroup?: TBloodGroup;
   presentAddress: string;
   permanentAddress: string;
-  gurdian: Gurdian;
-  localGurgian: LocalGurdian;
+  guardian: TGuardian;
+  localGuardian: TLocalGuardian;
   profileImg?: string;
   isActive: 'active' | 'blocked';
+  isDeleted: boolean;
 };
+
+// for instance method
+// export type TStudentMethods = {
+//   isUserExists(id: string): Promise<TStudent | null>;
+// };
+
+// export type TStudentModel = Model<
+//   TStudent,
+//   Record<string, never>,
+//   TStudentMethods
+// >;
+
+// static method
+export interface TStudentStaticModel extends Model<TStudent> {
+  isUserExists(id: string): Promise<TStudent | null>;
+}
